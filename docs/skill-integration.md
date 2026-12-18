@@ -23,7 +23,7 @@ Use the plan task list as the canonical task backlog within a plan; Markdown iss
 
 ## Required adaptations for unattended execution
 
-- Provide slug, task ID, project audience (client or personal), objective and approved constraints up front. Genuine unresolved objective questions become structured blockers; do not silently guess.
+- Provide slug, task ID, objective and approved constraints up front. Genuine unresolved objective questions become structured blockers; do not silently guess.
 - Scope and plan currently expect collaboration and ask before overwriting. Supply explicit approved inputs and use versioned attempts rather than overwrite prompts. A rejected plan may be revised without changing scope; scope changes require explicit approval.
 - The single-task implementation skill currently launches a nested OpenCode reviewer and retries until PASS. Replace that behavior in a factory-specific runtime overlay with an orchestrator-owned review loop and bounded retries. Do not invoke dexecuteplan in the normal factory path, since it bypasses per-task orchestration.
 - The task review skill currently examines unstaged changes. Adapt it to inspect the exact candidate commit relative to its recorded base (including newly added files), and bind verdict to both SHAs. The reviewer must not edit code.
@@ -33,6 +33,8 @@ Use the plan task list as the canonical task backlog within a plan; Markdown iss
 
 ## Engineering baseline
 
-Use red/green TDD for testable behavior, atomic working commits, capitalized imperative commit subjects under 60 characters, optional concise rationale bodies wrapped at 72 characters, and no generated attribution. Keep scope/plan documents current-state, substantiate findings with observed evidence, prefer existing libraries and avoid unnecessary scaffolding. Keep internal plan identifiers out of client deliverables; use traceability for personal projects when configured. Go is the preferred default for the factory CLI; project-specific toolchains remain external. No mandatory Nix or direnv dependency.
+Use red/green TDD for testable behavior, atomic working commits, capitalized imperative commit subjects under 60 characters, optional concise rationale bodies wrapped at 72 characters, and no generated attribution. Keep scope/plan documents current-state, substantiate findings with observed evidence, prefer existing libraries and avoid unnecessary scaffolding. Go is the preferred default for the factory CLI; project-specific toolchains remain external. No mandatory Nix or direnv dependency.
 
 The source configuration is private and remains unchanged. This document is an integration design, not an implemented loader or tested agent adapter.
+
+Do not write code comments (including documentation comments and TODOs). Express intent through code and tests; preserve non-obvious rationale in commit messages, documentation or decision records, or omit it. Do not remove existing comments as unrelated cleanup; report conflicts with mandatory directives or notices.
