@@ -1,0 +1,6 @@
+# Local runtime data and credentials
+runs/
+.env
+.env.*
+!.env.example
+*.log
