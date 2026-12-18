@@ -12,3 +12,5 @@ These are initial baseline rules for developing this factory and a starting poin
 - Favor explicit dependencies and simple, testable code; avoid premature abstraction. Match the target project's existing coding standards and tooling.
 - Do not push, merge upstream, or bypass repository restrictions. Preserve secrets and respect approved source/provider data boundaries.
 - Report blockers and stop rather than hiding failures or inventing successful test results.
+
+Do not write code comments (including documentation comments and TODOs). Express intent through code and tests; preserve non-obvious rationale in commit messages, documentation or decision records, or omit it. Do not remove existing comments as unrelated cleanup; report conflicts with mandatory directives or notices.
